@@ -1,0 +1,57 @@
+Inventory table should have direction type : Inbound, Outbound, Transfer.
+Create Location table with data seed: Id, location_name, province, status, address, location_type (SUPPLIER / WAREHOUSE / CUSTOMER / OTHER)
+(status write in backend code. ACTIVE, INACTIVE)
+Add dataseed: Supplier A,B,C , Warehouse A,B,C, Customer A,B,C with difference province in VietNam
+Create api for admin, manager to CRUD location.
+
+Change table route component.
+route_template
+--------------
+id
+name
+origin_location_id (FK)
+destination_location_id (FK)
+active
+
+FK connect to location id
+route name create by ("origin" - "destination") using location province
+In frontend. route name will not be type. instead the name will be complete when user choose origin/destination
+
+Clear the inventory data table
+Change table Inventory Transaction
+inventory_transaction
+---------------------
+id
+direction
+goods_id
+quantity
+origin_location_id (FK)
+destination_location_id (FK)
+occurred_at
+responsible_id
+schedule_id (FK, nullable)
+FK connect to route id
+When user choose direction the origin, destination need to be match with these case below:
+- Inbound 
+Origin: Suppiler A, B, C .....
+Destination: Warehouse A, B, C ....
+- Outbound
+Origin: Suppiler A, B, C .....
+Destination: Customer A, B, C ....
+- Transfer
+Origin: Warehouse A, B, C, ....
+Destination: Warehouse A, B, C, ....
+
+After create with null scheduleId. Frontend need to have section to assign inventory to schedules.
+Create a error when user try to approvel a schedules without an inventory attach to.
+
+
+
+hiện tại theo database này thì không có liên kết giữa route và inventory. 
+Nếu có thêm một bẳng location: Id, location_name, address, status, description, location_type, SUPPLIER / WAREHOUSE / CUSTOMER / OTHER
+như vậy có thể thêm location vd tên warehouse A ở Dong nai 
+hiện tại nếu thay theo nghiệp thì cần có liên kết
+VD Inbound  -> từ supplier (origin) + warehouse (destination) + quanity
+vì vậy nếu có thêm một bảng schedule_goods gồm schedule_id, goods_id
+Nhưng như vậy làm sao để nối route chính xác từ supplier - warehouse (tức vị trí của hai bên)
+giả dụ có rất nhiều supplier A, B, C. Warehouse A, B, C. Customer A, B, C,.....

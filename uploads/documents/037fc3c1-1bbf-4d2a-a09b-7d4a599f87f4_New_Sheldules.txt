@@ -1,0 +1,2 @@
+Location: 
+Hàng hóa -> chọn Outbound/Inbound -> 

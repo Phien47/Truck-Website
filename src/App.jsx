@@ -3,8 +3,8 @@ import './App.css'
 import Workspace from './Workspace.jsx'
 import i18n from './i18n.js'
 import { useTranslation } from 'react-i18next'
+import { API_BASE } from './config.js'
 
-const API_BASE = 'http://localhost:8080/api'
 const AUTH_API = `${API_BASE}/auth`
 const USER_ROLES = ['ADMIN', 'ACCOUNTANT', 'MANAGER', 'DRIVER']
 const TOKEN_STORAGE_KEY = 'haulwise.accessToken'

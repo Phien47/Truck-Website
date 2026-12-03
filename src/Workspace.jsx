@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import i18n from './i18n.js'
+import { API_BASE } from './config.js'
 
-const API_BASE = 'http://localhost:8080/api'
 const PAGE_SIZE = 100
 const DATA_REFRESH_INTERVAL_MS = 30_000
 const ROLES = ['ADMIN', 'ACCOUNTANT', 'MANAGER', 'DRIVER']
